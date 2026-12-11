@@ -47,3 +47,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@oobe-protocol-labs/synapse-sap-sdk@1.0.2'
+  - '@oobe-protocol-labs/synapse-sap-sdk@1.0.4'
