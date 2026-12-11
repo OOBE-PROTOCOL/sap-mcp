@@ -3,7 +3,8 @@
  *
  * Stage 1 (`.sns` namespace, post slot 452,825,395): all SNS reads route
  * through the SNS JS SDK v4 (`@bonfida/spl-name-service@4.x`) exposed by the
- * SAP SDK's `SnsModule` (`context.sapClient.sns`); the historical hand-rolled
+ * SAP SDK's `SnsModule` (instantiated by `snsModule()` from the client's
+ * program fields); the historical hand-rolled
  * SPL Name Service derivation/decoding helpers are gone.
  *
  * Write paths (registration, record management, primary domain) build
@@ -159,10 +160,27 @@ function optionalRecord(input: JsonRecord, field: string): Record<string, string
 
 /**
  * Returns the SDK-backed `SnsModule` bound to the server connection and the
- * SAP program id. Reads and unsigned builders share the same instance.
+ * SAP program id. Reads and unsigned builders share the same singleton per
+ * `SapClient`.
+ *
+ * NOTE: the npm 1.0.4 dist is missing the typed `client.sns` accessor that
+ * ships in the v1.0.4 source (build drift in the published package) — we
+ * construct the module from the client's public fields, which is exactly
+ * what the SDK getter does upstream. Revisit once the SDK re-publishes.
  */
+const snsModuleCache = new WeakMap<object, SnsModule>();
+
 function snsModule(context: SapMcpContext): SnsModule {
-  return context.sapClient.sns;
+  const client = context.sapClient;
+  let module = snsModuleCache.get(client);
+  if (!module) {
+    module = new SnsModule({
+      connection: client.program.provider.connection,
+      sapProgramId: client.programId,
+    });
+    snsModuleCache.set(client, module);
+  }
+  return module;
 }
 
 /**
@@ -535,7 +553,7 @@ function createSnsTools(context: SapMcpContext): SnsToolRegistration[] {
  * @name registerSapSnsTools
  * @description Registers the production SNS integration tools.
  *
- * Reads route through the SDK `SnsModule` (`context.sapClient.sns`); write
+ * Reads route through the SDK `SnsModule` (see `snsModule()`); write
  * paths return unsigned instruction sets for local signing.
  */
 export function registerSapSnsTools(server: Server, context: SapMcpContext): void {
