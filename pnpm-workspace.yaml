@@ -4,26 +4,31 @@ packages:
   - apps/*
 
 overrides:
-  '@hono/node-server': 2.0.10
+  '@hono/node-server': 2.1.6
   bigint-buffer: file:vendor/bigint-buffer
   axios: 1.20.0
-  body-parser: 1.20.6
+  body-parser: 1.20.9
   brace-expansion@<1.1.18: 1.1.18
   brace-expansion@>=2.0.0 <2.1.4: 2.1.4
   esbuild: ^0.28.1
-  fast-uri: 3.1.8
-  hono: 4.13.7
-  ip-address: 10.7.1
+  fast-uri: 3.1.9
+  hono: 4.13.16
+  ip-address: 10.7.4
   js-yaml: 4.3.2
-  toml: 4.2.0
+  toml: 5.0.1
   langsmith: ^0.6.0
   nanoid@<3.3.18: 3.3.18
-  qs: 6.16.0
-  stream-json: 3.6.0
+  qs: 6.16.1
+  stream-json: 3.9.0
   uuid: ^11.1.1
   vite: 8.1.0
-  ws: ^8.21.0
+  cross-spawn: 7.1.1
+  follow-redirects: 1.16.2
+  proxy-addr: 2.0.8
+  ws: 8.23.0
   postcss: ^8.5.18
+  '@modelcontextprotocol/sdk': 1.32.0
+  'zod@>=4.0.0 <4.6.6': 4.6.6
 
 onlyBuiltDependencies:
   - '@bentoguard/sdk'
@@ -47,3 +52,12 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@oobe-protocol-labs/synapse-sap-sdk@1.0.2'
+  - '@oobe-protocol-labs/synapse-sap-sdk@1.0.4'
+
+# Triage: GHSA-mrhx-c7xc-m3w5 (zod memory exhaustion on oversized constrained
+# collections). No v3 patch exists; the fix line is zod >= 4.6.6 and the v3->v4
+# migration is a breaking, separately-planned upgrade for this repo. Ignored at
+# the audit gate until that upgrade lands.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-mrhx-c7xc-m3w5

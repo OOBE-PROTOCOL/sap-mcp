@@ -145,6 +145,16 @@ Each release should document:
 
 ## 10.8 Current Release Notes
 
+Version `0.9.87` includes:
+
+1. SAP SDK bumped to `@oobe-protocol-labs/synapse-sap-sdk@1.0.4` — SNS Stage 1 on the SNS JS SDK v4 (`.sns` namespace, post slot 452,825,395); legacy `.sol` inputs are rejected at the protocol level.
+2. SNS tools now route reads through the SDK `SnsModule`, instantiated per-client from the published 1.0.4 dist (the published package lacks the typed `client.sns` accessor — upstream SDK follow-up tracked separately).
+3. SNS write paths remain unsigned builders: the caller signs with its own wallet, SAP MCP holds no keys; registration fee is paid in USDC from the agent wallet's associated token account.
+4. `minimumReleaseAgeExclude` entry added for the freshly published SDK 1.0.4.
+5. server.json npx pin drift fixed: packages entry repointed to `@0.9.87` (was `@0.9.65`).
+6. New SNS Stage 1 acceptance smoke:
+7. Security dependency pass: pnpm overrides for the 36 npm advisories open at the time (critical: proxy-addr, cross-spawn; high: @modelcontextprotocol/sdk 1.32.0, ws, toml, follow-redirects, body-parser, stream-json, fast-uri, ip-address, qs, hono, @hono/node-server) plus an audited triage ignore for GHSA-mrhx-c7xc-m3w5 (zod memory-exhaustion, fix line is the breaking zod v4 upgrade, tracked separately). pnpm audit --prod exits 0. `pnpm exec tsx scripts/sns-stage1-smoke.ts` (read-only mainnet checks: PDA derivation, `.sns` availability/resolve, legacy `.sol` protocol rejection).
+
 Version `0.9.86` includes:
 
 1. Local stdio and remote Streamable HTTP MCP modes.
