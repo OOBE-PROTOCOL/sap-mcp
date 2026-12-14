@@ -4,8 +4,21 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## 0.9.87 - 2026-12-11
+
 ### Added
 
+- SNS Stage 1 (`.sns` namespace, post slot 452,825,395): reads route through the
+  SNS JS SDK v4 (`@bonfida/spl-name-service@^4.0.1`) via the SAP SDK 1.0.4
+  `SnsModule`; legacy `.sol` inputs are rejected at the protocol level;
+  write paths remain unsigned builders (caller signs with its own wallet;
+  registration fee paid in USDC from the agent wallet ATA).
+- Security dependency pass: pnpm overrides closing 36 npm advisories
+  (critical: proxy-addr 2.0.8, cross-spawn 7.1.1; high: MCP SDK 1.32.0, ws 8.23.0,
+  toml 5.0.1, follow-redirects 1.16.2, body-parser 1.20.9, stream-json 3.9.0,
+  fast-uri 3.1.9, ip-address 10.7.4, qs 6.16.1) — `pnpm audit --prod` exits 0.
+- `scripts/sns-stage1-smoke.ts`: read-only mainnet acceptance smoke
+  (PDA derivation, `.sns` availability/resolve, `.sol` protocol rejection).
 - Canonical Steve-native launch contracts: `sap_steve_launch_build_dbc`,
   `sap_steve_launch_preview_dbc`, and
   `sap_steve_launch_build_dbc_dev_buy`.
@@ -17,6 +30,15 @@ All notable changes to this project are documented in this file.
 - `sap_perpspad_launch_dbc`, `sap_perpspad_dbc_config_preview`, and
   `sap_perpspad_build_dbc_dev_buy` remain behavior-identical aliases during
   migration. Genuine PerpsPad API tools keep their existing names.
+
+### Fixed
+
+- npx pin drift in `server.json` (`@0.9.65` → `@0.9.87`) and version bump of
+  every package surface to 0.9.87 (README table and install examples included).
+
+### Changed
+
+- `@oobe-protocol-labs/synapse-sap-sdk` `^1.0.3` → `^1.0.4` (SNS Stage 1, SDK IDL 1.1.1).
 
 ## 0.9.85 - 2026-09-14
 
